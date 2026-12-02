@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TLALOC · Análisis hidrológico</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/hydro.css">
+</head>
+<body class="hydro-body">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">T</div>
+      <div>
+        <p class="eyebrow">CONAGUA · SMN</p>
+        <h1>TLALOC · Análisis hidrológico</h1>
+      </div>
+    </div>
+    <a class="back-link" href="/">← Mapa de estaciones</a>
+  </header>
+
+  <section class="station-bar">
+    <label for="station-input">Estación climatológica</label>
+    <input id="station-input" list="station-list" placeholder="Clave o nombre (p. ej. 5026 o PRESA COYOTE)" autocomplete="off">
+    <datalist id="station-list"></datalist>
+    <span id="station-info" class="station-info">Seleccione una estación para los módulos que usan datos climáticos.</span>
+  </section>
+
+  <nav class="tabs" id="tabs"></nav>
+
+  <main class="workspace">
+    <section id="module-view"></section>
+  </main>
+
+  <div id="busy" class="busy hidden"><div class="spinner"></div><span id="busy-text">Calculando…</span></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script src="/static/hydro.js"></script>
+</body>
+</html>

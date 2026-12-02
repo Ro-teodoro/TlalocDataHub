@@ -812,5 +812,46 @@ def station_variable_download(clave):
         return jsonify({"error": f"No se pudo descargar la fuente: {exc}"}), 502
 
 
+from tlaloc.api.hydro import create_blueprints
+from tlaloc.series import rows_to_frame
+from tlaloc.studies.store import StudyStore
+
+STUDIES_DIR = DATA_DIR / "studies"
+app.config["MAX_CONTENT_LENGTH"] = 600 * 1024 * 1024
+_FRAME_CACHE = {}
+
+
+def get_station_frame(clave):
+    """Estación y serie diaria como DataFrame (con caché en memoria)."""
+    station = STATIONS_BY_CLAVE.get(clave)
+    if not station:
+        raise LookupError("Estación no encontrada")
+    text = fetch_daily_text(clave)
+    if text is None:
+        raise LookupError("No se encontró el archivo diario de la estación")
+    cached = _FRAME_CACHE.get(clave)
+    if cached and cached[0] == len(text):
+        return station, cached[1]
+    _, rows = parse_daily_text(text)
+    frame = rows_to_frame(rows)
+    if frame.empty:
+        raise LookupError("La estación no tiene registros diarios")
+    if len(_FRAME_CACHE) >= 40:
+        _FRAME_CACHE.pop(next(iter(_FRAME_CACHE)))
+    _FRAME_CACHE[clave] = (len(text), frame)
+    return station, frame
+
+
+hydro_blueprint, studies_blueprint = create_blueprints(
+    get_station_frame, STATIONS, StudyStore(STUDIES_DIR))
+app.register_blueprint(hydro_blueprint)
+app.register_blueprint(studies_blueprint)
+
+
+@app.route("/hidrologia")
+def hydrology():
+    return render_template("hydro.html")
+
+
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5000, debug=True)

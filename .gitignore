@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.env
+.env.*
+
+# Caché de datos descargados
+data/cache/
+
+# Estudios del usuario (capas y resultados)
+data/studies/
+
+# Pruebas
+.pytest_cache/
+
+# Archivos temporales del sistema
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Archivos locales del editor
+.vscode/
+.idea/
+
+# Archivos sensibles o locales
+*.sqlite
+*.sqlite3
+*.db
